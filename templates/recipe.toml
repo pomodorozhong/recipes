@@ -1,0 +1,42 @@
+# <菜名> (<english name>)
+# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
+# Put every plain key (name … next_attempt) above the first [table] or [[table]] header:
+# in TOML, a plain key written after a header belongs to that table.
+
+name = "<菜名>"
+id = "<english-id>"
+category = "<類別>"
+servings = "<份量>"
+description = "<一句話介紹>"
+
+prep = [
+  { text = "<準備步驟>", tested = false },
+]
+
+# Untested changes planned for the next attempt. Before the first attempt, the starting plan goes here.
+next_attempt = [
+  "<下次要試的>",
+]
+
+# Add once there is an attempt.
+# [best]
+# score = 0
+# attempt = "YYYY-MM-DD"
+
+[[ingredients]]
+name = "<食材>"
+id = "<english-id>"
+amount = "<份量>"
+tested = false
+
+[[cookware]]
+name = "<廚具>"
+id = "<english-id>"
+tested = false
+steps = [
+  { text = "<步驟>", tested = false },
+]
+
+[[tips]]
+text = "<提示>"
+tested = false

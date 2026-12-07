@@ -1,0 +1,116 @@
+# 高蛋白布丁 (protein pudding)
+# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
+
+name = "高蛋白布丁"
+id = "protein-pudding"
+category = "甜點"
+servings = "1 大碗"
+description = "用調味蛋白粉、蛋和牛奶做的蒸布丁。蛋白粉提供味道和甜度，不用另外加糖。"
+
+prep = [
+  { text = "蛋白粉加 50 ml 牛奶拌到完全溶解，再加其餘 200 ml 拌勻", tested = true },
+  { text = "蛋另外打散，用細篩網過篩一次到牛奶裡（約 15 分鐘）", tested = true },
+  { text = "碗約 4 公分深，裝到全滿", tested = true },
+]
+
+# Untested changes planned for the next attempt.
+next_attempt = [
+  "蛋白粉秤重，約 40 g；或牛奶減到 200 ml",
+  "加一小撮鹽",
+  "牛奶溫到約 40 °C",
+  "蛋先拌進牛奶，再整份過篩，靜置 10 分鐘撈掉泡泡",
+  "一大碗一開始放 1½ 杯水，或分成 2–3 個小杯",
+]
+
+[best]
+score = 3
+attempt = "2026-12-07"
+
+[[ingredients]]
+name = "調味蛋白粉"
+id = "protein-powder"
+amount = "2 大尖匙（未秤重）"
+tested = true
+
+[[ingredients]]
+name = "牛奶"
+id = "milk"
+amount = "250 ml"
+tested = true
+
+[[ingredients]]
+name = "蛋"
+id = "egg"
+amount = "2 顆，室溫"
+tested = true
+
+[[ingredients]]
+name = "鹽"
+id = "salt"
+amount = "一小撮"
+tested = false
+
+[[cookware]]
+name = "大同電鍋"
+id = "rice-cooker"
+tested = true
+steps = [
+  { text = "外鍋放蒸架，碗放上面，蓋不鏽鋼蓋", tested = true },
+  { text = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", tested = true },
+  { text = "跳起後蓋上鍋蓋燜 5 分鐘", tested = true },
+  { text = "筷子插中心：沾滿稀液就加水再蒸、再燜 5 分鐘。2026-12-07 共加了 ¼ 杯（30 ml）和 ½ 杯（60 ml）", tested = true },
+  { text = "搖晃時表面整片一起晃、筷子只沾一點軟布丁，就完成", tested = true },
+  { text = "一大碗的話，一開始就放 1½ 杯水", tested = false },
+]
+
+[[cookware]]
+name = "微波爐"
+id = "microwave"
+tested = false
+steps = [
+  { text = "微波用杯子，蓋盤子，不要用鋁箔", tested = false },
+  { text = "中低火（300–400 W）先 1 分鐘，之後每次 30 秒，一杯共約 2–4 分鐘", tested = false },
+  { text = "杯子放在裝熱水的碗裡，受熱比較均勻", tested = false },
+]
+
+[[cookware]]
+name = "氣炸鍋"
+id = "air-fryer"
+tested = false
+steps = [
+  { text = "杯子蓋鋁箔，放在約 1 公分深的熱水裡", tested = false },
+  { text = "140–150 °C 烤 20–25 分鐘", tested = false },
+  { text = "最後 3–5 分鐘拿掉鋁箔，表面會上色", tested = false },
+]
+
+[[tips]]
+text = "有洞或口感像橡皮：火太大"
+tested = false
+
+[[tips]]
+text = "太硬：蛋白粉少一點，或牛奶多 50 ml"
+tested = false
+
+[[tips]]
+text = "碗底有泡泡：整份過篩、靜置、撈泡。乳清蛋白一攪就起泡，蒸太久或蒸好幾次會更嚴重"
+tested = false
+
+[[tips]]
+text = "味道太淡：冰過會更淡。蛋白粉多一點或牛奶少一點，再加一小撮鹽"
+tested = false
+
+[[tips]]
+text = "想要上面味道濃一點：一匙蛋白粉加一點牛奶調成濃醬，吃之前淋上去"
+tested = false
+
+[[tips]]
+text = "植物蛋白粉：牛奶多加約 50 ml"
+tested = false
+
+[[tips]]
+text = "酪蛋白或乳清加酪蛋白混合粉，比純乳清更綿密"
+tested = false
+
+[[tips]]
+text = "篩網剩下的：結塊用湯匙壓過去；繫帶可以丟掉，或當天拿去炒蛋"
+tested = false
