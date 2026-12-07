@@ -35,12 +35,4 @@ Suggestions that haven't been tried yet. When an attempt tries one, move it into
 
 ## Attempts
 
-Newest first. Copy the block below for each attempt.
-
-### YYYY-MM-DD
-
-- **Ingredients:** <what you actually used, with amounts and brands if they matter>
-- **Cookware:** <appliance, setting, temperature, time>
-- **Changes from base:** <what you did differently from the tested recipe or plan, or "none">
-- **Result:** <texture, taste, looks; score out of 5>
-- **Next time:** <what to try to improve it>
+Each attempt has its own file in [`attempts/`](attempts/), named by date. Start one from [`templates/attempt.md`](../../templates/attempt.md).

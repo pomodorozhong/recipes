@@ -3,11 +3,11 @@
 A steamed custard made with flavoured protein powder, eggs and milk. The protein powder gives the flavour and sweetness, so no sugar is needed.
 
 **Tested cookware:** 大同電鍋 (Tatung rice cooker)
-**Best result so far:** 3/5 (2026-12-07)
+**Best result so far:** 3/5 ([2026-12-07](attempts/2026-12-07.md))
 
 ## Tested recipe
 
-Only what has actually been done in an attempt. This is the 2026-12-07 version: the texture comes out right, but there are bubbles at the bottom and the flavour is mild.
+Only what has actually been done in an attempt. This is the [2026-12-07](attempts/2026-12-07.md) version: the texture comes out right, but there are bubbles at the bottom and the flavour is mild.
 
 ### Ingredients
 
@@ -55,17 +55,4 @@ Suggestions that haven't been tried yet. When an attempt tries one, move it into
 
 ## Attempts
 
-Newest first.
-
-### 2026-12-07
-
-- **Ingredients:** 2 heaped spoonfuls (兩大尖匙) of flavoured protein powder, not weighed; 250 ml milk straight from the fridge; 2 room-temperature eggs.
-- **Cookware:** 大同電鍋 (Tatung rice cooker) with a 蒸架 (steaming rack). One bowl about 4 cm deep, filled to the brim, covered with a stainless steel lid, rice cooker lid propped open with a chopstick. Water: 1 cup (125 ml), then ¼ cup (30 ml), then ½ cup (60 ml), so three rounds and about 215 ml in total, with 5 minutes of resting with the lid closed after each round.
-- **Changes from base:** mixed the powder into 50 ml of the milk, then added the other 200 ml. Strained only the eggs, once, into the bowl, which took about 15 minutes. Didn't rest the mix or skim foam. Used cold milk and one big bowl instead of small cups.
-- **Result:** right consistency in the end. After round 1 it looked somewhat firm but the chopstick came out coated in thin liquid. Round 2 still failed. After round 3 the shake test passed and the chopstick came out with a little soft custard. Tasted fine but not amazing: quite a lot of bubbles at the bottom of the bowl, and the powder's flavour was very mild, barely there. 3/5.
-- **Next time:**
-  - Weigh the powder, and use more of it (about 40 g), or cut the milk to 200 ml.
-  - Add a pinch of salt.
-  - Warm the milk to about 40 °C.
-  - Mix the eggs into the milk, then strain the whole mix and rest it 10 minutes, skimming the foam.
-  - Start with 1½ cups of water for one big bowl, or split the mix into 2–3 smaller cups.
+Each attempt has its own file in [`attempts/`](attempts/), named by date.
