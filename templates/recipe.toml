@@ -20,7 +20,7 @@ next_attempt = [
 
 # Add once there is an attempt.
 # [best]
-# score = 0
+# score = 0    # out of 4, half points allowed; see Scores in the README
 # attempt = "YYYY-MM-DD"
 
 [[ingredients]]

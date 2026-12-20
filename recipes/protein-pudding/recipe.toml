@@ -23,7 +23,7 @@ next_attempt = [
 ]
 
 [best]
-score = 3
+score = 2.5
 attempt = "2026-12-07"
 
 [[ingredients]]

@@ -11,6 +11,17 @@ Every ingredient, step, cookware and tip in `recipe.toml` has `tested = true` on
 
 After each attempt, set `tested = true` on anything that was tried and helped, and update `best` if the score went up. Note in the attempt anything that didn't help, and remove it or reword it in the recipe.
 
+## Scores
+
+Every attempt gets a score out of 4. Half points are fine.
+
+- **4/4:** perfect. Don't change anything.
+- **3/4:** I'd happily eat it, but there's still room to improve.
+- **2/4:** edible, but something is clearly wrong.
+- **1/4:** never again.
+
+`best` in `recipe.toml` holds the highest score so far and the attempt it came from.
+
 ## Layout
 
 ```text
