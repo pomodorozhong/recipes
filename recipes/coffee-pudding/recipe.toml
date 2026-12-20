@@ -1,0 +1,82 @@
+# 咖啡高蛋白布丁 (coffee protein pudding)
+# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
+
+name = "咖啡高蛋白布丁"
+id = "coffee-pudding"
+category = "甜點"
+servings = "約 400 g，2–3 杯"
+description = "高蛋白布丁的咖啡版。調味蛋白粉提供甜度，美式咖啡提供味道，不用另外加糖。"
+
+prep = [
+  { text = "蛋白粉加進冷牛奶，拌到完全溶解", tested = true },
+  { text = "咖啡溫到約 40 °C，摸起來溫溫的、不燙", tested = false },
+  { text = "咖啡倒進牛奶裡，加鹽，試味道", tested = true },
+  { text = "加蛋拌勻", tested = true },
+  { text = "整份過篩一次，靜置 10 分鐘，撈掉泡泡", tested = true },
+  { text = "分裝：2 個 140 ml 布丁杯 + 1 個 200 ml 碗，各自蓋好", tested = true },
+]
+
+# Untested changes planned for the next attempt.
+next_attempt = [
+  "分成 3 個布丁杯，不用比較深的碗",
+  "外鍋一開始放 1½ 杯水",
+  "記下每次再蒸加了多少水",
+]
+
+[best]
+score = 3
+attempt = "2026-12-20"
+
+[[ingredients]]
+name = "調味蛋白粉"
+id = "protein-powder"
+amount = "30 g"
+tested = true
+
+[[ingredients]]
+name = "冷牛奶"
+id = "milk"
+amount = "100 ml"
+tested = true
+
+[[ingredients]]
+name = "美式咖啡"
+id = "coffee"
+amount = "200 ml"
+tested = true
+
+[[ingredients]]
+name = "蛋"
+id = "egg"
+amount = "2 顆"
+tested = true
+
+[[ingredients]]
+name = "鹽"
+id = "salt"
+amount = "一小撮"
+tested = true
+
+[[cookware]]
+name = "大同電鍋"
+id = "rice-cooker"
+tested = true
+steps = [
+  { text = "外鍋放蒸架，杯子放上面", tested = true },
+  { text = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", tested = true },
+  { text = "跳起後蓋上鍋蓋燜 5 分鐘", tested = true },
+  { text = "筷子插中心：沾滿稀液就加水再蒸、再燜。2026-12-20 再蒸了兩次", tested = true },
+  { text = "一開始就放 1½ 杯水", tested = false },
+]
+
+[[tips]]
+text = "調味蛋白粉已經夠甜，不用加糖"
+tested = true
+
+[[tips]]
+text = "靜置 10 分鐘再撈泡，底部就不會有泡泡"
+tested = true
+
+[[tips]]
+text = "200 ml 的碗比 140 ml 布丁杯深，同樣時間會偏軟、偏稀"
+tested = true
