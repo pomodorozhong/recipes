@@ -42,7 +42,7 @@ uv run scripts/recipes.py check    # validate vocab.toml and every recipe.toml
 uv run scripts/recipes.py build    # check, then write the site to _site/
 ```
 
-`check` fails, naming the file and the field, on an unknown or misplaced key, a missing zh-Hant or English text, an ingredient or cookware id that isn't in `vocab.toml`, a `{id}` that isn't one of the recipe's ingredients, or a `best` score or attempt that doesn't exist.
+`check` fails, naming the file and the field, on an unknown or misplaced key, a missing zh-Hant or English text, an ingredient or cookware id that isn't in `vocab.toml`, a `{id}` that isn't one of the recipe's ingredients, a step whose zh-Hant and English texts mention different ingredients, or a `best` score or attempt that doesn't exist.
 
 `build` writes a static site: an index and one page per dish, zh-Hant at the root and English under `en/`, with a button to switch between them, and light and dark modes that follow the device. Open `_site/index.html` to preview it. `_site/` isn't committed.
 

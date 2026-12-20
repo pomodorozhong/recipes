@@ -195,7 +195,8 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
         else:
             unknown_keys(best, {"score", "attempt"}, spot, problems)
             missing_keys(best, {"score", "attempt"}, spot, problems)
-            if "score" in best and (isinstance(best["score"], bool) or best["score"] not in SCORES):
+            score = best.get("score")
+            if "score" in best and (not isinstance(score, (int, float)) or isinstance(score, bool) or score not in SCORES):
                 problems.add(f"{spot}.score", "must be 1 to 4 in half points")
             attempt = best.get("attempt")
             if isinstance(attempt, str):
@@ -244,7 +245,7 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
         unknown_keys(stage, {"kind", "name", "cookware", "total_min", "steps"}, spot, problems)
         missing_keys(stage, {"kind", "steps"}, spot, problems)
         kind = stage.get("kind")
-        if kind is not None and kind not in STAGE_KINDS:
+        if kind is not None and (not isinstance(kind, str) or kind not in STAGE_KINDS):
             problems.add(f"{spot}.kind", f"must be one of {', '.join(STAGE_KINDS)}")
         if "name" in stage:
             check_text(stage["name"], f"{spot}.name", problems)
@@ -252,7 +253,7 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
             cookware = stage.get("cookware")
             if cookware is None:
                 problems.add(spot, "a cook stage needs `cookware`")
-            elif cookware not in known_cookware:
+            elif not isinstance(cookware, str) or cookware not in known_cookware:
                 problems.add(f"{spot}.cookware", f"`{cookware}` is not in vocab.toml [cookware]")
             elif cookware in seen_cookware:
                 problems.add(f"{spot}.cookware", f"`{cookware}` already has a cook stage")
@@ -487,6 +488,13 @@ def index_body(recipes: list[dict], vocab: dict, lang: str) -> str:
 
 
 def build(out: Path, vocab: dict, recipes: list[dict]) -> None:
+    # build replaces the whole folder, so only ever delete an earlier build
+    # (it has .nojekyll) or an empty folder, never the repo or anything in it.
+    if out == ROOT or out in ROOT.parents or (out.exists() and not out.is_dir()):
+        raise SystemExit(f"refusing to build into {out}: pick a new folder such as _site")
+    if out.exists() and any(out.iterdir()):
+        if not (out / ".nojekyll").is_file():
+            raise SystemExit(f"refusing to replace {out}: it isn't an earlier build (no .nojekyll)")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
