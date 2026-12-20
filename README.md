@@ -48,3 +48,4 @@ templates/
 ## Dishes
 
 - [高蛋白布丁 (protein pudding)](recipes/protein-pudding/recipe.toml)
+- [咖啡高蛋白布丁 (coffee protein pudding)](recipes/coffee-pudding/recipe.toml)
