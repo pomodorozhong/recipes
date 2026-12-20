@@ -46,6 +46,8 @@ uv run scripts/recipes.py build    # check, then write the site to _site/
 
 `build` writes a static site: an index and one page per dish, zh-Hant at the root and English under `en/`, with a button to switch between them, and light and dark modes that follow the device. Open `_site/index.html` to preview it. `_site/` isn't committed.
 
+The [Site workflow](.github/workflows/site.yml) runs `build` on every pull request, so a broken recipe fails before it's merged, and deploys the site to GitHub Pages on every push to `main`: <https://pomodorozhong.github.io/recipes/>.
+
 ## Layout
 
 ```text
@@ -57,6 +59,8 @@ recipes/
 vocab.toml               shared ingredient and cookware names
 scripts/recipes.py       check and build
 site/style.css           the site's stylesheet
+.github/workflows/
+  site.yml               build on pull requests, deploy to GitHub Pages from main
 templates/
   recipe.toml            copy to start a new dish
   attempt.md             copy to log an attempt
