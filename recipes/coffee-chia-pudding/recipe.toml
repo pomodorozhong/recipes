@@ -1,0 +1,93 @@
+# 咖啡奇亞籽布丁 (coffee chia pudding)
+# Format: see "The recipe format" in the README. tested = true only for what was done in a real attempt.
+
+id = "coffee-chia-pudding"
+name = { zh = "咖啡奇亞籽布丁", en = "Coffee chia pudding" }
+category = { zh = "甜點", en = "Dessert" }
+servings = { zh = "約 370 g，2 杯", en = "About 370 g, 2 cups" }
+description = { zh = "咖啡高蛋白布丁的免蒸版：不加蛋，改用奇亞籽冷藏定型。口感是濃稠、可以用湯匙挖的，不是滑嫩的布丁。", en = "A no-cook take on the coffee protein pudding: no eggs, and chia seeds set it in the fridge instead. It comes out thick and spoonable, not a smooth custard." }
+
+# Untested changes planned for the next attempt (zh-Hant only). Before the first attempt, the starting plan goes here.
+next_attempt = [
+  "第一次做：照下面的份量，奇亞籽 35 g",
+  "冰 4 小時後試口感；太稀下次加到 40 g，太乾就加一點牛奶",
+]
+
+[[ingredients]]
+id = "protein-powder"
+amount = { zh = "30 g", en = "30 g" }
+tested = false
+
+[[ingredients]]
+id = "milk"
+amount = { zh = "100 ml，冷", en = "100 ml, cold" }
+tested = false
+
+[[ingredients]]
+id = "coffee"
+amount = { zh = "200 ml，放涼", en = "200 ml, cooled" }
+tested = false
+
+[[ingredients]]
+id = "chia-seeds"
+amount = { zh = "35 g（約 3 大匙）", en = "35 g (about 3 tbsp)" }
+tested = false
+
+[[ingredients]]
+id = "salt"
+amount = { zh = "一小撮", en = "1 pinch" }
+tested = false
+
+[[stages]]
+kind = "mix"
+
+[[stages.steps]]
+text = { zh = "{protein-powder}加進{milk}，拌到完全溶解", en = "Stir {protein-powder} into {milk} until it fully dissolves." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "倒入{coffee}，加{salt}，試味道", en = "Pour in {coffee}, add {salt} and taste it." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "加{chia-seeds}拌勻", en = "Stir in {chia-seeds}." }
+tested = false
+
+[[stages]]
+kind = "rest"
+
+[[stages.steps]]
+text = { zh = "靜置後再拌一次，把結塊的奇亞籽拌開", en = "Let it sit, then stir again to break up any clumps of chia." }
+timer_min = 10
+tested = false
+
+[[stages.steps]]
+text = { zh = "分裝成 2 杯，各自蓋好", en = "Pour into 2 cups and cover each." }
+tested = false
+
+[[stages]]
+kind = "cook"
+cookware = "fridge"
+name = { zh = "冷藏", en = "Chill" }
+total_min = 255
+
+[[stages.steps]]
+text = { zh = "放冰箱冷藏至少 4 小時，或放隔夜", en = "Chill for at least 4 hours, or overnight." }
+timer_min = 240
+tested = false
+
+[[stages.steps]]
+text = { zh = "吃之前拌一下；太濃就加一點牛奶", en = "Stir before eating; if it's too thick, loosen it with a splash of milk." }
+tested = false
+
+[[tips]]
+text = { zh = "奇亞籽會沉底結塊，10 分鐘後一定要再拌一次", en = "Chia sinks and clumps, so the second stir after 10 minutes matters." }
+tested = false
+
+[[tips]]
+text = { zh = "不用過篩，篩子會把奇亞籽濾掉", en = "Don't strain it: the sieve would catch the chia." }
+tested = false
+
+[[tips]]
+text = { zh = "調味蛋白粉已經夠甜，不用加糖", en = "Flavoured protein powder is sweet enough, so skip the sugar." }
+tested = false

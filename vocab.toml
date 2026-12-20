@@ -29,6 +29,10 @@ zh = "糖"
 en = "sugar"
 pantry = true
 
+[ingredients.chia-seeds]
+zh = "奇亞籽"
+en = "chia seeds"
+
 [ingredients.water]
 zh = "水"
 en = "water"
@@ -45,3 +49,7 @@ en = "microwave"
 [cookware.air-fryer]
 zh = "氣炸鍋"
 en = "air fryer"
+
+[cookware.fridge]
+zh = "冰箱"
+en = "fridge"
