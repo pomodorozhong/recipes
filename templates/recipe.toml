@@ -1,42 +1,52 @@
 # <菜名> (<english name>)
-# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
-# Put every plain key (name … next_attempt) above the first [table] or [[table]] header:
+# Format: see "The recipe format" in the README. tested = true only for what was done in a real attempt.
+# Put every plain key (id … next_attempt) above the first [table] or [[table]] header:
 # in TOML, a plain key written after a header belongs to that table.
+# Ingredient and cookware ids come from vocab.toml; add new ones there first.
 
-name = "<菜名>"
 id = "<english-id>"
-category = "<類別>"
-servings = "<份量>"
-description = "<一句話介紹>"
+name = { zh = "<菜名>", en = "<English name>" }
+category = { zh = "<類別>", en = "<Category>" }
+servings = { zh = "<份量>", en = "<Servings>" }
+description = { zh = "<一句話介紹>", en = "<One-line summary>" }
 
-prep = [
-  { text = "<準備步驟>", tested = false },
-]
-
-# Untested changes planned for the next attempt. Before the first attempt, the starting plan goes here.
+# Untested changes planned for the next attempt (zh-Hant only). Before the first attempt, the starting plan goes here.
 next_attempt = [
   "<下次要試的>",
 ]
 
-# Add once there is an attempt.
+# Add once there is an attempt. score is out of 4, half points allowed; see Scores in the README.
 # [best]
-# score = 0    # out of 4, half points allowed; see Scores in the README
+# score = 0
 # attempt = "YYYY-MM-DD"
 
 [[ingredients]]
-name = "<食材>"
-id = "<english-id>"
-amount = "<份量>"
+id = "<vocab-id>"
+amount = { zh = "<份量>", en = "<amount>" }
 tested = false
+# optional = true    # leave out unless the dish works without it
 
-[[cookware]]
-name = "<廚具>"
-id = "<english-id>"
+# kind is mix, rest, cook or finish; it sets the default name and the colour on the site.
+# A cook stage names its cookware; give each cookware its own cook stage.
+[[stages]]
+kind = "mix"
+# name = { zh = "<名稱>", en = "<Name>" }    # overrides the default name
+
+[[stages.steps]]
+# {vocab-id} shows that ingredient's amount and name.
+text = { zh = "{<vocab-id>}<步驟>", en = "<Step with {<vocab-id>}>" }
 tested = false
-steps = [
-  { text = "<步驟>", tested = false },
-]
+# timer_min = 10
+
+[[stages]]
+kind = "cook"
+cookware = "<vocab-id>"
+# total_min = 60    # the whole recipe's time with this cookware
+
+[[stages.steps]]
+text = { zh = "<步驟>", en = "<Step>" }
+tested = false
 
 [[tips]]
-text = "<提示>"
+text = { zh = "<提示>", en = "<Tip>" }
 tested = false

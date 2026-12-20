@@ -1,0 +1,47 @@
+# Shared names for every ingredient and piece of cookware.
+# Recipes refer to these by id, so the same thing always has the same name,
+# in zh-Hant and in English, and search can match either.
+# pantry = true marks staples that "what can I make with only ..." searches ignore.
+
+[ingredients.protein-powder]
+zh = "調味蛋白粉"
+en = "protein powder"
+
+[ingredients.milk]
+zh = "牛奶"
+en = "milk"
+
+[ingredients.coffee]
+zh = "美式咖啡"
+en = "black coffee"
+
+[ingredients.egg]
+zh = "蛋"
+en = "eggs"
+
+[ingredients.salt]
+zh = "鹽"
+en = "salt"
+pantry = true
+
+[ingredients.sugar]
+zh = "糖"
+en = "sugar"
+pantry = true
+
+[ingredients.water]
+zh = "水"
+en = "water"
+pantry = true
+
+[cookware.rice-cooker]
+zh = "大同電鍋"
+en = "Tatung rice cooker"
+
+[cookware.microwave]
+zh = "微波爐"
+en = "microwave"
+
+[cookware.air-fryer]
+zh = "氣炸鍋"
+en = "air fryer"

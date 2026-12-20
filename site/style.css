@@ -1,0 +1,297 @@
+/* Recipe site. Phone first; the page is one column up to 680px wide.
+   Colour: 60% warm paper and white cards, 30% stage bars (one colour per stage kind),
+   10% warm-grey amount tags and timer chips. Dark mode follows the system setting. */
+
+:root {
+  --bg: #fbf7f0;
+  --card: #ffffff;
+  --line: #ebe3d6;
+  --text: #2a1d14;
+  --muted: #6b5a4c;
+  --tag: #e8e3dd;
+  --tag-text: #1f1a17;
+  --mix: #5f8636;
+  --mix-text: #ffffff;
+  --rest: #e0a52a;
+  --rest-text: #2e1e00;
+  --cook: #3e5f9a;
+  --cook-text: #ffffff;
+  --finish: #b0436a;
+  --finish-text: #ffffff;
+  --display: "Space Grotesk", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --body: Inter, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161311;
+    --card: #221e1b;
+    --line: #35302b;
+    --text: #efe9e2;
+    --muted: #a89e94;
+    --tag: #3a342f;
+    --tag-text: #f3ede6;
+    --cook: #4a6fae;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--cook); outline-offset: 2px; border-radius: 4px; }
+
+.top,
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.top a { text-decoration: none; color: var(--muted); padding: 8px 0; }
+.top a:hover { color: var(--text); }
+.top .lang {
+  color: var(--tag-text);
+  background: var(--tag);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+}
+
+/* header */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta a { text-underline-offset: 3px; }
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 7vw, 36px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.desc { margin: 0; color: var(--muted); font-size: 15px; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.pills i { font-style: normal; color: var(--muted); font-weight: 400; }
+
+/* amount tags: the 10% accent */
+
+.q { font-weight: 600; }
+
+.q b {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: .86em;
+  background: var(--tag);
+  color: var(--tag-text);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-right: 5px;
+}
+
+.q.untested { opacity: .6; }
+
+/* stages */
+
+.stages { display: flex; flex-direction: column; gap: 14px; }
+
+.grp {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.bar {
+  margin: 0;
+  border-radius: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 0;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Chinese reads top to bottom with upright characters; English is turned to read bottom to top. */
+:lang(zh-Hant) .bar {
+  transform: none;
+  justify-content: flex-start;
+  text-orientation: upright;
+  letter-spacing: .2em;
+}
+
+.k-mix .bar { background: var(--mix); color: var(--mix-text); }
+.k-rest .bar { background: var(--rest); color: var(--rest-text); }
+.k-cook .bar { background: var(--cook); color: var(--cook-text); }
+.k-finish .bar { background: var(--finish); color: var(--finish-text); }
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.c {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.c p { margin: 0; overflow-wrap: break-word; }
+
+.c.untested { background: transparent; border-style: dashed; }
+.c.untested p { color: var(--muted); }
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+
+.timer {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--tag);
+  color: var(--tag-text);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.others { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* tips and next attempt */
+
+.notes h2 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.notes ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.notes li.untested { color: var(--muted); }
+.notes .badge { margin-left: 6px; }
+
+/* index */
+
+.dishes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dish {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.dish:hover { border-color: var(--muted); }
+.dish strong { font-family: var(--display); font-size: 20px; }

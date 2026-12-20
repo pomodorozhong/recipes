@@ -1,22 +1,13 @@
 # 咖啡高蛋白布丁 (coffee protein pudding)
-# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
+# Format: see "The recipe format" in the README. tested = true only for what was done in a real attempt.
 
-name = "咖啡高蛋白布丁"
 id = "coffee-pudding"
-category = "甜點"
-servings = "約 400 g，2–3 杯"
-description = "高蛋白布丁的咖啡版。調味蛋白粉提供甜度，美式咖啡提供味道，不用另外加糖。"
+name = { zh = "咖啡高蛋白布丁", en = "Coffee protein pudding" }
+category = { zh = "甜點", en = "Dessert" }
+servings = { zh = "約 400 g，2–3 杯", en = "About 400 g, 2–3 cups" }
+description = { zh = "高蛋白布丁的咖啡版。調味蛋白粉提供甜度，美式咖啡提供味道，不用另外加糖。", en = "The coffee version of the protein pudding. The flavoured protein powder brings the sweetness and the black coffee the flavour, so no sugar is needed." }
 
-prep = [
-  { text = "蛋白粉加進冷牛奶，拌到完全溶解", tested = true },
-  { text = "咖啡溫到約 40 °C，摸起來溫溫的、不燙", tested = false },
-  { text = "咖啡倒進牛奶裡，加鹽，試味道", tested = true },
-  { text = "加蛋拌勻", tested = true },
-  { text = "整份過篩一次，靜置 10 分鐘，撈掉泡泡", tested = true },
-  { text = "分裝：2 個 140 ml 布丁杯 + 1 個 200 ml 碗，各自蓋好", tested = true },
-]
-
-# Untested changes planned for the next attempt.
+# Untested changes planned for the next attempt (zh-Hant only).
 next_attempt = [
   "分成 3 個布丁杯，不用比較深的碗",
   "外鍋一開始放 1½ 杯水",
@@ -28,55 +19,96 @@ score = 3
 attempt = "2026-12-20"
 
 [[ingredients]]
-name = "調味蛋白粉"
 id = "protein-powder"
-amount = "30 g"
+amount = { zh = "30 g", en = "30 g" }
 tested = true
 
 [[ingredients]]
-name = "冷牛奶"
 id = "milk"
-amount = "100 ml"
+amount = { zh = "100 ml，冷", en = "100 ml, cold" }
 tested = true
 
 [[ingredients]]
-name = "美式咖啡"
 id = "coffee"
-amount = "200 ml"
+amount = { zh = "200 ml", en = "200 ml" }
 tested = true
 
 [[ingredients]]
-name = "蛋"
 id = "egg"
-amount = "2 顆"
+amount = { zh = "2 顆", en = "2" }
 tested = true
 
 [[ingredients]]
-name = "鹽"
 id = "salt"
-amount = "一小撮"
+amount = { zh = "一小撮", en = "1 pinch" }
 tested = true
 
-[[cookware]]
-name = "大同電鍋"
-id = "rice-cooker"
+[[stages]]
+kind = "mix"
+
+[[stages.steps]]
+text = { zh = "{protein-powder}加進{milk}，拌到完全溶解", en = "Stir {protein-powder} into {milk} until it fully dissolves." }
 tested = true
-steps = [
-  { text = "外鍋放蒸架，杯子放上面", tested = true },
-  { text = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", tested = true },
-  { text = "跳起後蓋上鍋蓋燜 5 分鐘", tested = true },
-  { text = "筷子插中心：沾滿稀液就加水再蒸、再燜。2026-12-20 再蒸了兩次", tested = true },
-  { text = "一開始就放 1½ 杯水", tested = false },
-]
+
+[[stages.steps]]
+text = { zh = "{coffee}溫到約 40 °C，摸起來溫溫的、不燙", en = "Warm {coffee} to about 40 °C, warm to the touch but not hot." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "咖啡倒進牛奶裡，加{salt}，試味道", en = "Pour the coffee into the milk, add {salt} and taste it." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "加{egg}拌勻", en = "Beat in {egg}." }
+tested = true
+
+[[stages]]
+kind = "rest"
+name = { zh = "過篩靜置", en = "Strain + rest" }
+
+[[stages.steps]]
+text = { zh = "整份過篩一次，靜置後撈掉泡泡", en = "Strain everything once through a fine sieve, rest it, then skim off the foam." }
+timer_min = 10
+tested = true
+
+[[stages.steps]]
+text = { zh = "分裝：2 個 140 ml 布丁杯 + 1 個 200 ml 碗，各自蓋好", en = "Pour into two 140 ml pudding cups and one 200 ml bowl, and cover each." }
+tested = true
+
+[[stages]]
+kind = "cook"
+cookware = "rice-cooker"
+name = { zh = "蒸", en = "Steam" }
+
+[[stages.steps]]
+text = { zh = "外鍋放蒸架，杯子放上面", en = "Put the rack in the outer pot and set the cups on it." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", en = "Pour 1 cup (125 ml) of water into the outer pot, prop the lid open with a chopstick, and press the switch." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "跳起後蓋上鍋蓋燜", en = "When the switch pops up, close the lid and leave it." }
+timer_min = 5
+tested = true
+
+[[stages.steps]]
+text = { zh = "筷子插中心：沾滿稀液就加水再蒸、再燜。2026-12-20 再蒸了兩次", en = "Push a chopstick into the middle. If it comes out coated in runny liquid, add water, steam again and rest again. On 2026-12-20 this took two more rounds." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "一開始就放 1½ 杯水", en = "Start with 1½ cups of water instead." }
+tested = false
 
 [[tips]]
-text = "調味蛋白粉已經夠甜，不用加糖"
+text = { zh = "調味蛋白粉已經夠甜，不用加糖", en = "Flavoured protein powder is sweet enough, so skip the sugar." }
 tested = true
 
 [[tips]]
-text = "靜置 10 分鐘再撈泡，底部就不會有泡泡"
+text = { zh = "靜置 10 分鐘再撈泡，底部就不會有泡泡", en = "Resting for 10 minutes before skimming leaves no bubbles at the bottom." }
 tested = true
 
 [[tips]]
-text = "200 ml 的碗比 140 ml 布丁杯深，同樣時間會偏軟、偏稀"
+text = { zh = "200 ml 的碗比 140 ml 布丁杯深，同樣時間會偏軟、偏稀", en = "A 200 ml bowl is deeper than a 140 ml pudding cup, so in the same time it stays softer and runnier." }
 tested = true
