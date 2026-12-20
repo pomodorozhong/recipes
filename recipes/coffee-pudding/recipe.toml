@@ -11,7 +11,6 @@ description = { zh = "高蛋白布丁的咖啡版。調味蛋白粉提供甜度�
 next_attempt = [
   "分成 3 個布丁杯，不用比較深的碗",
   "外鍋一開始放 1½ 杯水",
-  "記下每次再蒸加了多少水",
 ]
 
 [best]
@@ -52,7 +51,7 @@ tested = true
 
 [[stages.steps]]
 text = { zh = "{coffee}溫到約 40 °C，摸起來溫溫的、不燙", en = "Warm {coffee} to about 40 °C, warm to the touch but not hot." }
-tested = false
+tested = true
 
 [[stages.steps]]
 text = { zh = "咖啡倒進牛奶裡，加{salt}，試味道", en = "Pour the coffee into the milk, add {salt} and taste it." }
@@ -94,7 +93,7 @@ timer_min = 5
 tested = true
 
 [[stages.steps]]
-text = { zh = "筷子插中心：沾滿稀液就加水再蒸、再燜。2026-12-20 再蒸了兩次", en = "Push a chopstick into the middle. If it comes out coated in runny liquid, add water, steam again and rest again. On 2026-12-20 this took two more rounds." }
+text = { zh = "筷子插中心：沾滿稀液就加水再蒸、再燜。2026-12-20 再蒸了兩次，加了 40 ml 和 50 ml 水", en = "Push a chopstick into the middle. If it comes out coated in runny liquid, add water, steam again and rest again. On 2026-12-20 this took two more rounds, with 40 ml and then 50 ml of water." }
 tested = true
 
 [[stages.steps]]
