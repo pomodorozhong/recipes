@@ -1,19 +1,13 @@
 # 高蛋白布丁 (protein pudding)
-# Keys are English for agents; values are zh-Hant. tested = true only for what was done in a real attempt.
+# Format: see "The recipe format" in the README. tested = true only for what was done in a real attempt.
 
-name = "高蛋白布丁"
 id = "protein-pudding"
-category = "甜點"
-servings = "1 大碗"
-description = "用調味蛋白粉、蛋和牛奶做的蒸布丁。蛋白粉提供味道和甜度，不用另外加糖。"
+name = { zh = "高蛋白布丁", en = "Protein pudding" }
+category = { zh = "甜點", en = "Dessert" }
+servings = { zh = "1 大碗", en = "1 large bowl" }
+description = { zh = "用調味蛋白粉、蛋和牛奶做的蒸布丁。蛋白粉提供味道和甜度，不用另外加糖。", en = "A steamed pudding made with flavoured protein powder, eggs and milk. The powder brings the flavour and sweetness, so no sugar is needed." }
 
-prep = [
-  { text = "蛋白粉加 50 ml 牛奶拌到完全溶解，再加其餘 200 ml 拌勻", tested = true },
-  { text = "蛋另外打散，用細篩網過篩一次到牛奶裡（約 15 分鐘）", tested = true },
-  { text = "碗約 4 公分深，裝到全滿", tested = true },
-]
-
-# Untested changes planned for the next attempt.
+# Untested changes planned for the next attempt (zh-Hant only).
 next_attempt = [
   "蛋白粉秤重，約 40 g；或牛奶減到 200 ml",
   "加一小撮鹽",
@@ -27,90 +21,132 @@ score = 2.5
 attempt = "2026-12-07"
 
 [[ingredients]]
-name = "調味蛋白粉"
 id = "protein-powder"
-amount = "2 大尖匙（未秤重）"
+amount = { zh = "2 大尖匙（未秤重）", en = "2 heaped spoons (not weighed)" }
 tested = true
 
 [[ingredients]]
-name = "牛奶"
 id = "milk"
-amount = "250 ml"
+amount = { zh = "250 ml", en = "250 ml" }
 tested = true
 
 [[ingredients]]
-name = "蛋"
 id = "egg"
-amount = "2 顆，室溫"
+amount = { zh = "2 顆，室溫", en = "2, room temperature" }
 tested = true
 
 [[ingredients]]
-name = "鹽"
 id = "salt"
-amount = "一小撮"
+amount = { zh = "一小撮", en = "1 pinch" }
 tested = false
 
-[[cookware]]
-name = "大同電鍋"
-id = "rice-cooker"
+[[stages]]
+kind = "mix"
+
+[[stages.steps]]
+text = { zh = "{protein-powder}先加 50 ml 牛奶拌到完全溶解，再倒入其餘牛奶（共{milk}）拌勻", en = "Stir {protein-powder} into 50 ml of the milk until it fully dissolves, then mix in the rest (total {milk})." }
 tested = true
-steps = [
-  { text = "外鍋放蒸架，碗放上面，蓋不鏽鋼蓋", tested = true },
-  { text = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", tested = true },
-  { text = "跳起後蓋上鍋蓋燜 5 分鐘", tested = true },
-  { text = "筷子插中心：沾滿稀液就加水再蒸、再燜 5 分鐘。2026-12-07 共加了 ¼ 杯（30 ml）和 ½ 杯（60 ml）", tested = true },
-  { text = "搖晃時表面整片一起晃、筷子只沾一點軟布丁，就完成", tested = true },
-  { text = "一大碗的話，一開始就放 1½ 杯水", tested = false },
-]
 
-[[cookware]]
-name = "微波爐"
-id = "microwave"
-tested = false
-steps = [
-  { text = "微波用杯子，蓋盤子，不要用鋁箔", tested = false },
-  { text = "中低火（300–400 W）先 1 分鐘，之後每次 30 秒，一杯共約 2–4 分鐘", tested = false },
-  { text = "杯子放在裝熱水的碗裡，受熱比較均勻", tested = false },
-]
+[[stages.steps]]
+text = { zh = "{egg}另外打散，用細篩網過篩一次到牛奶裡（約 15 分鐘）", en = "Beat {egg} separately and strain them once through a fine sieve into the milk (about 15 minutes)." }
+tested = true
 
-[[cookware]]
-name = "氣炸鍋"
-id = "air-fryer"
+[[stages.steps]]
+text = { zh = "碗約 4 公分深，裝到全滿", en = "Fill a bowl about 4 cm deep to the brim." }
+tested = true
+
+[[stages]]
+kind = "cook"
+cookware = "rice-cooker"
+name = { zh = "蒸", en = "Steam" }
+
+[[stages.steps]]
+text = { zh = "外鍋放蒸架，碗放上面，蓋不鏽鋼蓋", en = "Put the rack in the outer pot, set the bowl on it, and cover it with a stainless steel lid." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "外鍋 1 杯水（125 ml），鍋蓋用筷子撐開，按下開關", en = "Pour 1 cup (125 ml) of water into the outer pot, prop the lid open with a chopstick, and press the switch." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "跳起後蓋上鍋蓋燜", en = "When the switch pops up, close the lid and leave it." }
+timer_min = 5
+tested = true
+
+[[stages.steps]]
+text = { zh = "筷子插中心：沾滿稀液就加水再蒸、再燜 5 分鐘。2026-12-07 共加了 ¼ 杯（30 ml）和 ½ 杯（60 ml）", en = "Push a chopstick into the middle. If it comes out coated in runny liquid, add water, steam again and rest another 5 minutes. On 2026-12-07 this took ¼ cup (30 ml), then ½ cup (60 ml)." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "搖晃時表面整片一起晃、筷子只沾一點軟布丁，就完成", en = "It's done when the surface wobbles as one piece and the chopstick has only a little soft pudding on it." }
+tested = true
+
+[[stages.steps]]
+text = { zh = "一大碗的話，一開始就放 1½ 杯水", en = "For one big bowl, start with 1½ cups of water." }
 tested = false
-steps = [
-  { text = "杯子蓋鋁箔，放在約 1 公分深的熱水裡", tested = false },
-  { text = "140–150 °C 烤 20–25 分鐘", tested = false },
-  { text = "最後 3–5 分鐘拿掉鋁箔，表面會上色", tested = false },
-]
+
+[[stages]]
+kind = "cook"
+cookware = "microwave"
+name = { zh = "微波", en = "Microwave" }
+
+[[stages.steps]]
+text = { zh = "微波用杯子，蓋盤子，不要用鋁箔", en = "Use microwave-safe cups covered with a plate. No foil." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "中低火（300–400 W）先 1 分鐘，之後每次 30 秒，一杯共約 2–4 分鐘", en = "Start with 1 minute on medium-low (300–400 W), then 30 seconds at a time, about 2–4 minutes per cup." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "杯子放在裝熱水的碗裡，受熱比較均勻", en = "Stand the cups in a bowl of hot water so they heat more evenly." }
+tested = false
+
+[[stages]]
+kind = "cook"
+cookware = "air-fryer"
+name = { zh = "烤", en = "Bake" }
+
+[[stages.steps]]
+text = { zh = "杯子蓋鋁箔，放在約 1 公分深的熱水裡", en = "Cover the cups with foil and stand them in about 1 cm of hot water." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "140–150 °C 烤 20–25 分鐘", en = "Bake at 140–150 °C for 20–25 minutes." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "最後 3–5 分鐘拿掉鋁箔，表面會上色", en = "Take the foil off for the last 3–5 minutes to brown the top." }
+tested = false
 
 [[tips]]
-text = "有洞或口感像橡皮：火太大"
+text = { zh = "有洞或口感像橡皮：火太大", en = "Holes or a rubbery texture: the heat was too high." }
 tested = false
 
 [[tips]]
-text = "太硬：蛋白粉少一點，或牛奶多 50 ml"
+text = { zh = "太硬：蛋白粉少一點，或牛奶多 50 ml", en = "Too firm: use a little less powder, or 50 ml more milk." }
 tested = false
 
 [[tips]]
-text = "碗底有泡泡：整份過篩、靜置、撈泡。乳清蛋白一攪就起泡，蒸太久或蒸好幾次會更嚴重"
+text = { zh = "碗底有泡泡：整份過篩、靜置、撈泡。乳清蛋白一攪就起泡，蒸太久或蒸好幾次會更嚴重", en = "Bubbles at the bottom: strain the whole mix, rest it and skim. Whey foams as soon as you stir it, and long or repeated steaming makes it worse." }
 tested = false
 
 [[tips]]
-text = "味道太淡：冰過會更淡。蛋白粉多一點或牛奶少一點，再加一小撮鹽"
+text = { zh = "味道太淡：冰過會更淡。蛋白粉多一點或牛奶少一點，再加一小撮鹽", en = "Too mild: chilling makes it milder still. Use more powder or less milk, and add a pinch of salt." }
 tested = false
 
 [[tips]]
-text = "想要上面味道濃一點：一匙蛋白粉加一點牛奶調成濃醬，吃之前淋上去"
+text = { zh = "想要上面味道濃一點：一匙蛋白粉加一點牛奶調成濃醬，吃之前淋上去", en = "For a stronger top: mix a spoon of powder with a little milk into a thick sauce and pour it over before eating." }
 tested = false
 
 [[tips]]
-text = "植物蛋白粉：牛奶多加約 50 ml"
+text = { zh = "植物蛋白粉：牛奶多加約 50 ml", en = "Plant protein powder: add about 50 ml more milk." }
 tested = false
 
 [[tips]]
-text = "酪蛋白或乳清加酪蛋白混合粉，比純乳清更綿密"
+text = { zh = "酪蛋白或乳清加酪蛋白混合粉，比純乳清更綿密", en = "Casein, or a whey and casein blend, sets creamier than pure whey." }
 tested = false
 
 [[tips]]
-text = "篩網剩下的：結塊用湯匙壓過去；繫帶可以丟掉，或當天拿去炒蛋"
+text = { zh = "篩網剩下的：結塊用湯匙壓過去；繫帶可以丟掉，或當天拿去炒蛋", en = "What stays in the sieve: press lumps through with a spoon. The egg cords can go, or into scrambled eggs that day." }
 tested = false

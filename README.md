@@ -2,12 +2,23 @@
 
 My cooking log. Each dish has its own folder under [`recipes/`](recipes/) with two kinds of file:
 
-- **`recipe.toml`:** the recipe as pure data: ingredients, prep, cookware with its steps, tips, the plan for the next attempt, and the best score. This is the main source of truth. The planned search tool ([#1](https://github.com/pomodorozhong/recipes/issues/1)) will read it, and a planned build step will turn it into readable pages. Keys are English for agents; values are zh-Hant. The format will be refined as more recipes are added.
+- **`recipe.toml`:** the recipe as pure data, in zh-Hant and English: ingredients, the steps grouped into stages, tips, the plan for the next attempt, and the best score. This is the only source of truth: the site and the planned search ([#1](https://github.com/pomodorozhong/recipes/issues/1)) both read it. The format will be refined as more recipes are added.
 - **`attempts/<date>.md`:** one loose note per time I make it: what I did, how it turned out, and what to try next time. Any format works.
+
+[`vocab.toml`](vocab.toml) holds the shared names: every ingredient and piece of cookware has an English id, a zh-Hant name and an English name. Recipes refer to them by id, so the same thing is always called the same, in both languages.
+
+## The recipe format
+
+Keys are English. Text people read is written in both languages as `{ zh = "…", en = "…" }`, except `next_attempt`, which is a zh-Hant to-do list. [`templates/recipe.toml`](templates/recipe.toml) shows every field.
+
+- **`ingredients`:** one entry per ingredient, with its vocab `id`, its `amount` in both languages, and `optional = true` if the dish works without it.
+- **`stages`:** the steps in order, grouped the way they're cooked. `kind` is `mix`, `rest`, `cook` or `finish`; it sets the stage's default name and its colour on the site, and `name` overrides the name. A `cook` stage names its `cookware`, and each cookware gets its own cook stage, so other ways to cook a dish sit side by side. `total_min` on a cook stage is the whole recipe's time with that cookware.
+- **Steps** write `{id}` where an ingredient goes, such as `{egg}拌勻`; the site shows that ingredient's amount and name there. A step can have `timer_min`.
+- **`tips`:** short notes in both languages.
 
 ## Tested and untested
 
-Every ingredient, step, cookware and tip in `recipe.toml` has `tested = true` only if it was done in a real attempt. Everything else is `tested = false`, and `next_attempt` lists what to try next.
+Every ingredient, step and tip has `tested = true` only if it was done in a real attempt. Everything else is `tested = false`, and `next_attempt` lists what to try next. The site shows untested steps and tips dimmed, with an "untested" label, and shows the first tested cook stage.
 
 After each attempt, set `tested = true` on anything that was tried and helped, and update `best` if the score went up. Note in the attempt anything that didn't help, and remove it or reword it in the recipe.
 
@@ -22,6 +33,19 @@ Every attempt gets a score out of 4. Half points are fine.
 
 `best` in `recipe.toml` holds the highest score so far and the attempt it came from.
 
+## The command line and the site
+
+[`scripts/recipes.py`](scripts/recipes.py) reads every recipe. It needs only [uv](https://docs.astral.sh/uv/) and no other installs.
+
+```sh
+uv run scripts/recipes.py check    # validate vocab.toml and every recipe.toml
+uv run scripts/recipes.py build    # check, then write the site to _site/
+```
+
+`check` fails, naming the file and the field, on an unknown or misplaced key, a missing zh-Hant or English text, an ingredient or cookware id that isn't in `vocab.toml`, a `{id}` that isn't one of the recipe's ingredients, or a `best` score or attempt that doesn't exist.
+
+`build` writes a static site: an index and one page per dish, zh-Hant at the root and English under `en/`, with a button to switch between them, and light and dark modes that follow the device. Open `_site/index.html` to preview it. `_site/` isn't committed.
+
 ## Layout
 
 ```text
@@ -30,6 +54,9 @@ recipes/
     recipe.toml          the recipe as data
     attempts/
       YYYY-MM-DD.md      one loose note per attempt
+vocab.toml               shared ingredient and cookware names
+scripts/recipes.py       check and build
+site/style.css           the site's stylesheet
 templates/
   recipe.toml            copy to start a new dish
   attempt.md             copy to log an attempt
@@ -37,13 +64,16 @@ templates/
 
 ## Adding a dish
 
-1. Copy [`templates/recipe.toml`](templates/recipe.toml) to `recipes/<dish>/recipe.toml` (lowercase, words joined with `-`).
-2. Fill it in with everything marked `tested = false`, and put the starting plan in `next_attempt`.
+1. Add any new ingredients or cookware to `vocab.toml`.
+2. Copy [`templates/recipe.toml`](templates/recipe.toml) to `recipes/<dish>/recipe.toml` (lowercase, words joined with `-`).
+3. Fill it in with everything marked `tested = false`, and put the starting plan in `next_attempt`.
+4. Run `uv run scripts/recipes.py check`.
 
 ## Logging an attempt
 
 1. Add `recipes/<dish>/attempts/YYYY-MM-DD.md`, starting from [`templates/attempt.md`](templates/attempt.md) or just writing freely.
-2. Update `recipe.toml`: set `tested = true` on what you did, update `best`, and refresh `next_attempt`.
+2. Update `recipe.toml` in both languages: set `tested = true` on what you did, update `best`, and refresh `next_attempt`.
+3. Run `uv run scripts/recipes.py check`.
 
 ## Dishes
 
