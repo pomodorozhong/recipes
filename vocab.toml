@@ -34,6 +34,47 @@ zh = "水"
 en = "water"
 pantry = true
 
+[ingredients.chicken-breast]
+zh = "雞胸肉"
+en = "chicken breast"
+
+[ingredients.cooked-rice]
+zh = "白飯"
+en = "cooked rice"
+
+[ingredients.green-onion]
+zh = "蔥"
+en = "green onion"
+
+[ingredients.garlic]
+zh = "大蒜"
+en = "garlic"
+
+[ingredients.soy-sauce]
+zh = "醬油"
+en = "soy sauce"
+pantry = true
+
+[ingredients.rice-wine]
+zh = "米酒"
+en = "rice wine"
+pantry = true
+
+[ingredients.potato-starch]
+zh = "太白粉"
+en = "potato starch"
+pantry = true
+
+[ingredients.oil]
+zh = "油"
+en = "oil"
+pantry = true
+
+[ingredients.white-pepper]
+zh = "白胡椒粉"
+en = "white pepper"
+pantry = true
+
 [cookware.rice-cooker]
 zh = "大同電鍋"
 en = "Tatung rice cooker"
@@ -45,3 +86,7 @@ en = "microwave"
 [cookware.air-fryer]
 zh = "氣炸鍋"
 en = "air fryer"
+
+[cookware.frying-pan]
+zh = "平底鍋"
+en = "frying pan"
