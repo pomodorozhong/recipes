@@ -28,7 +28,8 @@ tested = false
 
 # kind is mix, rest, cook or finish; it sets the default name and the colour on the site.
 # A cook stage names its cookware. Cook stages with the same method are done in order; different
-# methods are alternatives. Without a method, the cookware is the method.
+# methods are alternatives. Without any method, the cookware is the method.
+# Any other stage that belongs to only one method takes that method too.
 [[stages]]
 kind = "mix"
 # name = { zh = "<名稱>", en = "<Name>" }    # overrides the default name
@@ -42,7 +43,7 @@ tested = false
 [[stages]]
 kind = "cook"
 cookware = "<vocab-id>"
-# method = "<id>"    # only to join cook stages that use different cookware
+# method = "<id>"    # if one cook stage has it, they all need it
 # total_min = 60    # the whole recipe's time with this method; put it on one of its stages
 
 [[stages.steps]]
