@@ -5,7 +5,7 @@ id = "chicken-fried-rice"
 name = { zh = "雞胸肉炒飯", en = "Chicken fried rice" }
 category = { zh = "主食", en = "Main" }
 servings = { zh = "2 人份", en = "Serves 2" }
-description = { zh = "用隔夜飯和雞胸肉做的蛋炒飯。雞丁先醃過、先炒好盛出，最後再回鍋，才不會乾柴。", en = "Egg fried rice with chicken breast and day-old rice. The chicken is marinated, cooked first and set aside, then returned at the end so it doesn't dry out." }
+description = { zh = "用冷藏的隔夜飯和雞胸肉做的蛋炒飯。雞丁先醃過、先炒好盛出，最後再回鍋，才不會乾柴。", en = "Egg fried rice with chicken breast and chilled day-old rice. The chicken is marinated, cooked first and set aside, then returned at the end so it doesn't dry out." }
 
 # Untested changes planned for the next attempt (zh-Hant only).
 next_attempt = [
@@ -20,7 +20,7 @@ tested = false
 
 [[ingredients]]
 id = "cooked-rice"
-amount = { zh = "2 碗，冷", en = "2 bowls, cold" }
+amount = { zh = "2 碗，冷藏過", en = "2 bowls, chilled" }
 tested = false
 
 [[ingredients]]
@@ -49,7 +49,7 @@ amount = { zh = "1 大匙", en = "1 tbsp" }
 tested = false
 
 [[ingredients]]
-id = "cornstarch"
+id = "potato-starch"
 amount = { zh = "1 小匙", en = "1 tsp" }
 tested = false
 
@@ -73,16 +73,16 @@ kind = "mix"
 name = { zh = "醃雞肉", en = "Marinate" }
 
 [[stages.steps]]
-text = { zh = "{chicken-breast}切成 1.5 公分的小丁", en = "Cut {chicken-breast} into 1.5 cm cubes." }
-tested = false
-
-[[stages.steps]]
-text = { zh = "加 1 大匙醬油、{rice-wine}、{cornstarch}和 1 小匙油，拌勻後醃著", en = "Mix in 1 tbsp of the soy sauce, {rice-wine}, {cornstarch} and 1 tsp of the oil, then leave to marinate." }
-timer_min = 15
-tested = false
-
-[[stages.steps]]
 text = { zh = "{green-onion}切成蔥花，{garlic}切末，{egg}打散", en = "Slice {green-onion}, mince {garlic} and beat {egg}." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "最後才切{chicken-breast}，切成 1.5 公分的小丁，切完把刀、砧板和手洗乾淨", en = "Cut {chicken-breast} last, into 1.5 cm cubes, then wash the knife, board and your hands." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "加 1 大匙醬油、{rice-wine}、{potato-starch}和 1 小匙油，拌勻後醃著", en = "Mix in 1 tbsp of the soy sauce, {rice-wine}, {potato-starch} and 1 tsp of the oil, then leave to marinate." }
+timer_min = 15
 tested = false
 
 [[stages]]
@@ -95,7 +95,7 @@ text = { zh = "鍋中放 1 大匙油，開中大火加熱", en = "Heat 1 tbsp of
 tested = false
 
 [[stages.steps]]
-text = { zh = "放入雞丁，炒 3 到 4 分鐘，炒到中心沒有粉紅色，盛出", en = "Cook the chicken for 3 to 4 minutes, until there's no pink in the middle, then take it out." }
+text = { zh = "放入雞丁，炒 3 到 4 分鐘，炒到中心沒有粉紅色，盛到乾淨的盤子", en = "Cook the chicken for 3 to 4 minutes, until there's no pink in the middle, then move it to a clean plate." }
 tested = false
 
 [[stages]]
@@ -127,7 +127,7 @@ text = { zh = "撒上蔥花，拌炒 30 秒，起鍋", en = "Add the green onion
 tested = false
 
 [[tips]]
-text = { zh = "隔夜飯比較乾，最容易炒散", en = "Day-old rice is drier, so it breaks up most easily." }
+text = { zh = "隔夜飯比較乾，最容易炒散；飯煮好後要盡快放冰箱，不要放在室溫過夜", en = "Day-old rice is drier, so it breaks up most easily. Refrigerate it soon after cooking; never leave it out overnight." }
 tested = false
 
 [[tips]]

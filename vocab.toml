@@ -60,9 +60,9 @@ zh = "米酒"
 en = "rice wine"
 pantry = true
 
-[ingredients.cornstarch]
+[ingredients.potato-starch]
 zh = "太白粉"
-en = "cornstarch"
+en = "potato starch"
 pantry = true
 
 [ingredients.oil]
