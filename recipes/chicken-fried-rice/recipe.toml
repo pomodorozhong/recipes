@@ -1,0 +1,139 @@
+# 雞胸肉炒飯 (chicken fried rice)
+# Format: see "The recipe format" in the README. tested = true only for what was done in a real attempt.
+
+id = "chicken-fried-rice"
+name = { zh = "雞胸肉炒飯", en = "Chicken fried rice" }
+category = { zh = "主食", en = "Main" }
+servings = { zh = "2 人份", en = "Serves 2" }
+description = { zh = "用隔夜飯和雞胸肉做的蛋炒飯。雞丁先醃過、先炒好盛出，最後再回鍋，才不會乾柴。", en = "Egg fried rice with chicken breast and day-old rice. The chicken is marinated, cooked first and set aside, then returned at the end so it doesn't dry out." }
+
+# Untested changes planned for the next attempt (zh-Hant only).
+next_attempt = [
+  "第一次先照食譜做，記下雞丁炒熟的時間",
+  "起鍋前試味道，記下鹽和白胡椒粉的用量",
+]
+
+[[ingredients]]
+id = "chicken-breast"
+amount = { zh = "200 g", en = "200 g" }
+tested = false
+
+[[ingredients]]
+id = "cooked-rice"
+amount = { zh = "2 碗，冷", en = "2 bowls, cold" }
+tested = false
+
+[[ingredients]]
+id = "egg"
+amount = { zh = "2 顆", en = "2" }
+tested = false
+
+[[ingredients]]
+id = "green-onion"
+amount = { zh = "2 根", en = "2 stalks" }
+tested = false
+
+[[ingredients]]
+id = "garlic"
+amount = { zh = "2 瓣", en = "2 cloves" }
+tested = false
+
+[[ingredients]]
+id = "soy-sauce"
+amount = { zh = "2 大匙", en = "2 tbsp" }
+tested = false
+
+[[ingredients]]
+id = "rice-wine"
+amount = { zh = "1 大匙", en = "1 tbsp" }
+tested = false
+
+[[ingredients]]
+id = "cornstarch"
+amount = { zh = "1 小匙", en = "1 tsp" }
+tested = false
+
+[[ingredients]]
+id = "oil"
+amount = { zh = "約 2 大匙", en = "About 2 tbsp" }
+tested = false
+
+[[ingredients]]
+id = "salt"
+amount = { zh = "適量", en = "To taste" }
+tested = false
+
+[[ingredients]]
+id = "white-pepper"
+amount = { zh = "適量", en = "To taste" }
+tested = false
+
+[[stages]]
+kind = "mix"
+name = { zh = "醃雞肉", en = "Marinate" }
+
+[[stages.steps]]
+text = { zh = "{chicken-breast}切成 1.5 公分的小丁", en = "Cut {chicken-breast} into 1.5 cm cubes." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "加 1 大匙醬油、{rice-wine}、{cornstarch}和 1 小匙油，拌勻後醃著", en = "Mix in 1 tbsp of the soy sauce, {rice-wine}, {cornstarch} and 1 tsp of the oil, then leave to marinate." }
+timer_min = 15
+tested = false
+
+[[stages.steps]]
+text = { zh = "{green-onion}切成蔥花，{garlic}切末，{egg}打散", en = "Slice {green-onion}, mince {garlic} and beat {egg}." }
+tested = false
+
+[[stages]]
+kind = "cook"
+cookware = "frying-pan"
+name = { zh = "炒雞丁", en = "Cook the chicken" }
+
+[[stages.steps]]
+text = { zh = "鍋中放 1 大匙油，開中大火加熱", en = "Heat 1 tbsp of the oil over medium-high heat." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "放入雞丁，炒 3 到 4 分鐘，炒到中心沒有粉紅色，盛出", en = "Cook the chicken for 3 to 4 minutes, until there's no pink in the middle, then take it out." }
+tested = false
+
+[[stages]]
+kind = "cook"
+cookware = "frying-pan"
+name = { zh = "炒飯", en = "Fry the rice" }
+
+[[stages.steps]]
+text = { zh = "加入剩下的油，倒入蛋液，炒到快要凝固", en = "Add the rest of the oil, pour in the eggs and cook until almost set." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "放入蒜末和{cooked-rice}，把飯炒散", en = "Add the garlic and {cooked-rice}, and break the rice into loose grains." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "轉大火，炒 2 到 3 分鐘", en = "Turn the heat to high and stir-fry for 2 to 3 minutes." }
+tested = false
+
+[[stages.steps]]
+text = { zh = "雞丁回鍋，加 1 大匙醬油、{salt}和{white-pepper}，炒勻", en = "Return the chicken, add the other 1 tbsp of soy sauce, {salt} and {white-pepper}, and toss." }
+tested = false
+
+[[stages]]
+kind = "finish"
+
+[[stages.steps]]
+text = { zh = "撒上蔥花，拌炒 30 秒，起鍋", en = "Add the green onion, toss for 30 seconds and serve." }
+tested = false
+
+[[tips]]
+text = { zh = "隔夜飯比較乾，最容易炒散", en = "Day-old rice is drier, so it breaks up most easily." }
+tested = false
+
+[[tips]]
+text = { zh = "雞胸肉逆紋切，口感比較嫩", en = "Cut the chicken across the grain to keep it tender." }
+tested = false
+
+[[tips]]
+text = { zh = "雞肉中心要到 74 °C；沒有溫度計就切開最厚的一塊，裡面不能有粉紅色", en = "The middle of the chicken should reach 74 °C. Without a thermometer, cut the thickest piece open: there should be no pink." }
+tested = false
