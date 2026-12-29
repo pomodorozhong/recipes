@@ -238,6 +238,9 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
         problems.add(f"{where} stages", "needs at least one [[stages]] entry")
         stages = []
     timed_methods: set[str] = set()
+    cook_stages = [s for s in stages if isinstance(s, dict) and s.get("kind") == "cook"]
+    named_methods = any("method" in s for s in cook_stages)
+    method_ids = [s.get("method", s.get("cookware")) for s in cook_stages]
     for index, stage in enumerate(stages, 1):
         spot = f"{where} stage {index}"
         if not isinstance(stage, dict):
@@ -250,14 +253,18 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
             problems.add(f"{spot}.kind", f"must be one of {', '.join(STAGE_KINDS)}")
         if "name" in stage:
             check_text(stage["name"], f"{spot}.name", problems)
+        if "method" in stage and (not isinstance(stage["method"], str) or not METHOD_ID.fullmatch(stage["method"])):
+            problems.add(f"{spot}.method", "must be lowercase words joined with `-`")
+        elif "method" in stage and kind != "cook" and stage["method"] not in method_ids:
+            problems.add(f"{spot}.method", f"no cook stage uses method `{stage['method']}`")
         if kind == "cook":
+            if named_methods and "method" not in stage:
+                problems.add(spot, "missing `method`: when one cook stage has it, all of them need it")
             cookware = stage.get("cookware")
             if cookware is None:
                 problems.add(spot, "a cook stage needs `cookware`")
             elif not isinstance(cookware, str) or cookware not in known_cookware:
                 problems.add(f"{spot}.cookware", f"`{cookware}` is not in vocab.toml [cookware]")
-            if "method" in stage and (not isinstance(stage["method"], str) or not METHOD_ID.fullmatch(stage["method"])):
-                problems.add(f"{spot}.method", "must be lowercase words joined with `-`")
             check_minutes(stage, "total_min", spot, problems)
             method = stage.get("method", cookware)
             if "total_min" in stage and isinstance(method, str):
@@ -265,7 +272,7 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
                     problems.add(f"{spot}.total_min", f"method `{method}` already has a total_min")
                 timed_methods.add(method)
         else:
-            for key in ("method", "cookware", "total_min"):
+            for key in ("cookware", "total_min"):
                 if key in stage:
                     problems.add(f"{spot}.{key}", "only a cook stage takes this")
 
@@ -335,6 +342,11 @@ def is_tested(stage: dict) -> bool:
     return any(step.get("tested") for step in stage["steps"])
 
 
+def method_id(stage: dict) -> str | None:
+    """The cooking method a stage belongs to; None for a stage every method shares."""
+    return stage.get("method", stage.get("cookware"))
+
+
 def cook_methods(recipe: dict) -> list[list[dict]]:
     """The ways to cook a dish, each a list of cook stages done in order.
 
@@ -343,7 +355,7 @@ def cook_methods(recipe: dict) -> list[list[dict]]:
     methods: dict[str, list[dict]] = {}
     for stage in recipe["stages"]:
         if stage["kind"] == "cook":
-            methods.setdefault(stage.get("method", stage["cookware"]), []).append(stage)
+            methods.setdefault(method_id(stage), []).append(stage)
     return list(methods.values())
 
 
@@ -356,6 +368,15 @@ def shown_method(recipe: dict) -> list[dict]:
 def cookware_names(method: list[dict], vocab: dict, lang: str) -> str:
     ids = dict.fromkeys(stage["cookware"] for stage in method)
     return " + ".join(vocab["cookware"][cookware][lang] for cookware in ids)
+
+
+def method_label(method: list[dict], recipe: dict, vocab: dict, lang: str) -> str:
+    """The method's cookware, plus its stage names when another method uses the same cookware."""
+    label = cookware_names(method, vocab, lang)
+    if [cookware_names(m, vocab, lang) for m in cook_methods(recipe)].count(label) == 1:
+        return label
+    names = " → ".join(stage_name(stage, lang) for stage in method)
+    return f"{label}（{names}）" if lang == "zh" else f"{label} ({names})"
 
 
 def stage_name(stage: dict, lang: str) -> str:
@@ -428,7 +449,7 @@ def dish_body(recipe: dict, vocab: dict, lang: str) -> str:
 
     groups = []
     for stage in recipe["stages"]:
-        if stage["kind"] == "cook" and not any(stage is s for s in shown):
+        if method_id(stage) not in (None, method_id(shown[0])):
             continue
         cards = []
         for step in stage["steps"]:
@@ -455,7 +476,7 @@ def dish_body(recipe: dict, vocab: dict, lang: str) -> str:
         all_untested = not any(is_tested(s) for m in others for s in m)
         lead = ui["other_ways"] if all_untested else ui["other_ways_tested"]
         names = "、".join if lang == "zh" else ", ".join
-        listed = names(cookware_names(m, vocab, lang) for m in others)
+        listed = names(method_label(m, recipe, vocab, lang) for m in others)
         other_html = f'<p class="others">{e(lead)}{e(listed)}</p>'
 
     tips_html = ""
