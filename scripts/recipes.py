@@ -206,8 +206,10 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
             elif "attempt" in best:
                 problems.add(f"{spot}.attempt", 'must be a date string like "2026-12-20"')
 
-    known_ingredients = vocab.get("ingredients", {})
-    known_cookware = vocab.get("cookware", {})
+    # check_vocab reports a section that isn't a table; treat it as empty here.
+    known_ingredients, known_cookware = (
+        section if isinstance(section, dict) else {} for section in (vocab.get("ingredients"), vocab.get("cookware"))
+    )
 
     ingredient_ids: set[str] = set()
     ingredients = recipe.get("ingredients", [])
@@ -222,6 +224,8 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
         unknown_keys(item, {"id", "amount", "tested", "optional"}, spot, problems)
         missing_keys(item, {"id", "amount"}, spot, problems)
         item_id = item.get("id")
+        if "id" in item and not isinstance(item_id, str):
+            problems.add(f"{spot}.id", "must be a string")
         if isinstance(item_id, str):
             if item_id not in known_ingredients:
                 problems.add(spot, f"`{item_id}` is not in vocab.toml [ingredients]")
@@ -290,6 +294,9 @@ def check_recipe(path: Path, recipe: dict, vocab: dict, problems: Problems) -> N
             check_bool(step, "tested", step_spot, problems, required=True)
             check_minutes(step, "timer_min", step_spot, problems)
             if "text" in step and check_text(step["text"], f"{step_spot}.text", problems):
+                for lang in LANGS:
+                    if re.search(r"[{}]", REF.sub("", step["text"][lang])):
+                        problems.add(f"{step_spot}.text", f"the {lang} text has a `{{…}}` that isn't a lowercase id")
                 refs = {lang: set(REF.findall(step["text"][lang])) for lang in LANGS}
                 for ref in sorted(refs["zh"] | refs["en"]):
                     if ref not in ingredient_ids:
