@@ -12,13 +12,13 @@ My cooking log. Each dish has its own folder under [`recipes/`](recipes/) with t
 Keys are English. Text people read is written in both languages as `{ zh = "…", en = "…" }`, except `next_attempt`, which is a zh-Hant to-do list. [`templates/recipe.toml`](templates/recipe.toml) shows every field.
 
 - **`ingredients`:** one entry per ingredient, with its vocab `id`, its `amount` in both languages, and `optional = true` if the dish works without it.
-- **`stages`:** the steps in order, grouped the way they're cooked. `kind` is `mix`, `rest`, `cook` or `finish`; it sets the stage's default name and its colour on the site, and `name` overrides the name. A `cook` stage names its `cookware`, and each cookware gets its own cook stage, so other ways to cook a dish sit side by side. `total_min` on a cook stage is the whole recipe's time with that cookware.
+- **`stages`:** the steps in order, grouped the way they're cooked. `kind` is `mix`, `rest`, `cook` or `finish`; it sets the stage's default name and its colour on the site, and `name` overrides the name. A `cook` stage names its `cookware`. Cook stages with the same `method` (any id, such as `stir-fry`) are done in order, as one way to cook the dish; different methods are alternatives. Without a `method`, the cookware is the method, so two stages with the same cookware are done in order and stages with different cookware are alternatives. `total_min` is the whole recipe's time with that method, so only one of its stages has it.
 - **Steps** write `{id}` where an ingredient goes, such as `{egg}拌勻`; the site shows that ingredient's amount and name there. A step can have `timer_min`.
 - **`tips`:** short notes in both languages.
 
 ## Tested and untested
 
-Every ingredient, step and tip has `tested = true` only if it was done in a real attempt. Everything else is `tested = false`, and `next_attempt` lists what to try next. The site shows untested steps and tips dimmed, with an "untested" label, and shows the first tested cook stage.
+Every ingredient, step and tip has `tested = true` only if it was done in a real attempt. Everything else is `tested = false`, and `next_attempt` lists what to try next. The site shows untested steps and tips dimmed, with an "untested" label, and shows the first tested cooking method.
 
 After each attempt, set `tested = true` on anything that was tried and helped, and update `best` if the score went up. Note in the attempt anything that didn't help, and remove it or reword it in the recipe.
 
